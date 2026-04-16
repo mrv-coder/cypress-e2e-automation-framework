@@ -1,0 +1,30 @@
+{
+  "allProducts": [
+    "Sauce Labs Backpack",
+    "Sauce Labs Bike Light",
+    "Sauce Labs Bolt T-Shirt",
+    "Sauce Labs Fleece Jacket",
+    "Sauce Labs Onesie",
+    "Test.allTheThings() T-Shirt (Red)"
+  ],
+  "tc1CartItems": [
+    {
+      "name": "Sauce Labs Bike Light",
+      "dataTestAddBtn": "add-to-cart-sauce-labs-bike-light",
+      "dataTestRemoveBtn": "remove-sauce-labs-bike-light",
+      "slug": "sauce-labs-bike-light"
+    },
+    {
+      "name": "Sauce Labs Bolt T-Shirt",
+      "dataTestAddBtn": "add-to-cart-sauce-labs-bolt-t-shirt",
+      "dataTestRemoveBtn": "remove-sauce-labs-bolt-t-shirt",
+      "slug": "sauce-labs-bolt-t-shirt"
+    },
+    {
+      "name": "Sauce Labs Onesie",
+      "dataTestAddBtn": "add-to-cart-sauce-labs-onesie",
+      "dataTestRemoveBtn": "remove-sauce-labs-onesie",
+      "slug": "sauce-labs-onesie"
+    }
+  ]
+}

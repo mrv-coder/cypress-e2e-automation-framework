@@ -1,0 +1,19 @@
+{
+  "name": "greenshield-saucedemo-cypress",
+  "version": "1.0.0",
+  "description": "GreenShield QA Automation Engineer III - Technical Interview - Cypress test suite for SauceDemo",
+  "scripts": {
+    "cy:open": "cypress open",
+    "cy:run": "cypress run --browser chrome --headless",
+    "test:tc1": "cypress run --browser chrome --headless --spec cypress/e2e/tc1_add_products_and_complete_order.cy.js",
+    "test:tc2": "cypress run --browser chrome --headless --spec cypress/e2e/tc2_product_sort.cy.js",
+    "test:tc3": "cypress run --browser chrome --headless --spec cypress/e2e/tc3_login_edge_cases.cy.js",
+    "test:all": "cypress run --browser chrome --headless --spec cypress/e2e/tc1_add_products_and_complete_order.cy.js,cypress/e2e/tc2_product_sort.cy.js,cypress/e2e/tc3_login_edge_cases.cy.js",
+    "allure:serve": "allure serve allure-results",
+    "allure:generate": "allure generate allure-results --clean -o allure-report",
+    "allure:open": "allure open allure-report"
+  },
+  "devDependencies": {
+    "cypress": "^13.6.0"
+  }
+}
