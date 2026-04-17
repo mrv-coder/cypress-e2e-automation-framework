@@ -5,6 +5,7 @@ const SELECTORS = {
   passwordInput: '[data-test="password"]',
   loginButton: '[data-test="login-button"]',
   errorMessage: '[data-test="error"]',
+  errorButton: '[data-test="error-button"]',
 };
 
 class LoginPage {
@@ -12,27 +13,31 @@ class LoginPage {
     cy.visit('/');
   }
 
-  enterUsername(username) {
-    cy.get(SELECTORS.usernameInput).clear().type(username);
+  enterUsername(username, timeout = 20000) {
+    cy.get(SELECTORS.usernameInput, { timeout }).clear().type(username);
   }
 
-  enterPassword(password) {
-    cy.get(SELECTORS.passwordInput).clear().type(password);
+  enterPassword(password, timeout = 20000) {
+    cy.get(SELECTORS.passwordInput, { timeout }).clear().type(password, { log: false });
   }
 
   submit() {
     cy.get(SELECTORS.loginButton).click();
   }
 
-  login(username, password) {
-    this.visit();
-    this.enterUsername(username);
-    this.enterPassword(password);
+  fillAndSubmit(username, password, timeout = 20000) {
+    this.enterUsername(username, timeout);
+    this.enterPassword(password, timeout);
     this.submit();
   }
 
   assertErrorVisible(expectedText) {
     cy.get(SELECTORS.errorMessage).should('be.visible').and('contain.text', expectedText);
+  }
+
+  assertErrorDismissed() {
+    cy.get(SELECTORS.errorButton).click();
+    cy.get(SELECTORS.errorMessage).should('not.exist');
   }
 }
 

@@ -1,6 +1,14 @@
-const ERROR_SEL = '[data-test="error"]';
+import LoginPage from '../pages/LoginPage';
+
 const FORM_FIELD_TIMEOUT_MS = 20000;
 
+// Cypress recommends cy.visit() for every test and screenshotOnRunFailure: true.
+// However, any failed login attempt causes Saucedemo's SPA to stop firing the
+// load event, making subsequent cy.visit('/') calls time out.
+// Workarounds:
+// 1. cy.visit() once in before() with onBeforeLoad to dispatch load event manually.
+// 2. win.location.replace('/') between tests — avoids full SPA reload.
+// 3. screenshotOnRunFailure disabled locally — screenshot also times out on load failure.
 const visitOpts = {
   timeout: 90000,
   onBeforeLoad(win) {
@@ -9,12 +17,6 @@ const visitOpts = {
     });
   },
 };
-
-function fillAndSubmit(username, password) {
-  cy.get('[data-test="username"]', { timeout: FORM_FIELD_TIMEOUT_MS }).clear().type(username);
-  cy.get('[data-test="password"]', { timeout: FORM_FIELD_TIMEOUT_MS }).clear().type(password, { log: false });
-  cy.get('[data-test="login-button"]').click();
-}
 
 describe('TC3 — Login edge cases', () => {
   before(() => {
@@ -31,40 +33,38 @@ describe('TC3 — Login edge cases', () => {
   });
 
   it('wrong password — should show invalid credentials error', () => {
-    fillAndSubmit('standard_user', 'wrong_password');
-    cy.get(ERROR_SEL).should('be.visible').and('contain.text', 'Username and password do not match');
+    LoginPage.fillAndSubmit('standard_user', 'wrong_password');
+    LoginPage.assertErrorVisible('Username and password do not match');
     cy.url().should('eq', Cypress.config('baseUrl') + '/');
   });
 
   it('empty username — should show username required error', () => {
-    cy.get('[data-test="password"]', { timeout: FORM_FIELD_TIMEOUT_MS }).clear().type('secret_sauce', { log: false });
-    cy.get('[data-test="login-button"]').click();
-    cy.get(ERROR_SEL).should('be.visible').and('contain.text', 'Username is required');
+    LoginPage.enterPassword('secret_sauce');
+    LoginPage.submit();
+    LoginPage.assertErrorVisible('Username is required');
   });
 
   it('empty password — should show password required error', () => {
-    cy.get('[data-test="username"]', { timeout: FORM_FIELD_TIMEOUT_MS }).clear().type('standard_user');
-    cy.get('[data-test="login-button"]').click();
-    cy.get(ERROR_SEL).should('be.visible').and('contain.text', 'Password is required');
+    LoginPage.enterUsername('standard_user');
+    LoginPage.submit();
+    LoginPage.assertErrorVisible('Password is required');
   });
 
   it('both fields empty — should show username required error', () => {
-    cy.get('[data-test="login-button"]').click();
-    cy.get(ERROR_SEL).should('be.visible').and('contain.text', 'Username is required');
+    LoginPage.submit();
+    LoginPage.assertErrorVisible('Username is required');
   });
 
   it('error message — should be dismissible', () => {
-    fillAndSubmit('wrong_user', 'wrong_pass');
-    cy.get(ERROR_SEL).should('be.visible');
-    cy.get('[data-test="error-button"]').click();
-    cy.get(ERROR_SEL).should('not.exist');
+    LoginPage.fillAndSubmit('wrong_user', 'wrong_pass');
+    LoginPage.assertErrorDismissed();
   });
-
 
   it('very long input — should not crash the page', () => {
     const longStr = 'a'.repeat(50);
-    fillAndSubmit(longStr, longStr);
-    cy.get(ERROR_SEL).should('be.visible');
+    LoginPage.fillAndSubmit(longStr, longStr);
+    // Only checks error is visible — long input may return different error messages
+    cy.get('[data-test="error"]').should('be.visible');
     cy.url().should('eq', Cypress.config('baseUrl') + '/');
   });
 });

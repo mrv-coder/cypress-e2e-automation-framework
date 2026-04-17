@@ -32,12 +32,12 @@ class InventoryPage {
   }
 
   assertProductInCart(slug) {
-    if (!slug?.trim()) throw new Error('slug boş olamaz');
+    if (!slug?.trim()) throw new Error('slug must not be empty');
     cy.get(`[data-test="remove-${slug.trim()}"]`).should('be.visible');
   }
 
   assertProductNotInCart(slug) {
-    if (!slug?.trim()) throw new Error('slug boş olamaz');
+    if (!slug?.trim()) throw new Error('slug must not be empty');
     cy.get(`[data-test="add-to-cart-${slug.trim()}"]`).should('be.visible');
   }
 
